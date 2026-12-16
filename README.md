@@ -8,7 +8,7 @@ This guide assumes you already have ADB (Android Debug Bridge) set up. If not, y
 This guide is only tested on a Sony TVs running Google TV. However, it should work on any TV running Google TV.
 
 1. **Sideload the app** onto your TV, either by running `adb install LatterDayLauncher.apk` or by opening the download link in a web browser directly on your TV. For TVs that block sideloading via a web browser (eg. Fire TV Sticks) use the Downloader app by AFTVNews and use this code: 7936614
-2. **Set Latter Day Launcher as the default home screen** by running these 4 commands: (ensure you run them in the right order)
+2. **Set Latter Day Launcher as the default home screen** by running these 4 commands: (make sure you run them in the right order)
 
 ```bash
 adb shell cmd package set-home-activity com.colle.latterdaylauncher/.MainActivity
