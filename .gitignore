@@ -3,3 +3,5 @@ build/
 *.keystore
 *.jks
 keystore.properties
+.vscode
+code_refactor
