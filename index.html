@@ -17,6 +17,18 @@
     <a href="https://github.com/pixelKc/Latter-Day-Launcher/releases" class="button">View All Versions</a><br>
     <span>Other links:</span><br>
     <a href="https://github.com/pixelkc/Latter-Day-Launcher" class="button">View on Github</a>
+    <div>
+        <span>Installation instructions</span>
+        <div id="content"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     <script src="index.js"></script>
+    <script>
+        (async () => {
+            const response = await getMarkdownInstallationInstructions();
+            const markdownText = await response.text();
+            document.getElementById('content').innerHTML = marked.parse(markdownText);
+        })();
+    </script>
 </body>
 </html>
