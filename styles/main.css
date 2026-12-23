@@ -20,3 +20,7 @@ body{
 .button:active{
     background-color: hsl(0, 0%, 40%);
 }
+
+img{
+    border-radius: 15px;
+}
