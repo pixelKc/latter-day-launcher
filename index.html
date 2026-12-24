@@ -22,6 +22,7 @@
         <div class="radio_buttons">
             <label class="button"><input type="radio" name="opt" value="googletv" class="radio" checked> Google TV</label>
             <label class="button"><input type="radio" name="opt" value="fireos7" class="radio"> Fire OS 7</label>
+            <label class="button"><input type="radio" name="opt" value="fireos8" class="radio"> Fire OS 8</label>
         </div>
         <div id="content"></div>
     </div>
@@ -33,8 +34,10 @@
             const googletv = await googletv_response.text();
             const fireos7_response = await getOtherMarkdownInstallationInstructions("fireos7");
             const fireos7 = await fireos7_response.text();
+            const fireos8_response = await getOtherMarkdownInstallationInstructions("fireos8");
+            const fireos8 = await fireos8_response.text();
             document.getElementById('content').innerHTML = marked.parse(googletv);
-            const map = { googletv: marked.parse(googletv), fireos7: marked.parse(fireos7) };
+            const map = { googletv: marked.parse(googletv), fireos7: marked.parse(fireos7), fireos8: marked.parse(fireos8) };
             document.getElementsByName("opt").forEach(btn =>
             btn.addEventListener("change", () => {
                 if (btn.checked) document.getElementById("content").innerHTML = map[btn.value];
