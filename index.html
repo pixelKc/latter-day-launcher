@@ -19,15 +19,27 @@
     <a href="https://github.com/pixelkc/Latter-Day-Launcher" class="button">View on Github</a>
     <div>
         <span>Installation instructions</span>
+        <div class="radio_buttons">
+            <label class="button"><input type="radio" name="opt" value="googletv" class="radio" checked> Google TV</label>
+            <label class="button"><input type="radio" name="opt" value="fireos7" class="radio"> Fire OS 7</label>
+        </div>
         <div id="content"></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     <script src="index.js"></script>
     <script>
         (async () => {
-            const response = await getMarkdownInstallationInstructions();
-            const markdownText = await response.text();
-            document.getElementById('content').innerHTML = marked.parse(markdownText);
+            const googletv_response = await getMarkdownInstallationInstructions();
+            const googletv = await googletv_response.text();
+            const fireos7_response = await getOtherMarkdownInstallationInstructions("fireos7");
+            const fireos7 = await fireos7_response.text();
+            document.getElementById('content').innerHTML = marked.parse(googletv);
+            const map = { googletv: marked.parse(googletv), fireos7: marked.parse(fireos7) };
+            document.getElementsByName("opt").forEach(btn =>
+            btn.addEventListener("change", () => {
+                if (btn.checked) document.getElementById("content").innerHTML = map[btn.value];
+            })
+            );
         })();
     </script>
 </body>
