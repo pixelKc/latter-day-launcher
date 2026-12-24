@@ -1,1 +1,0 @@
-%LOCALAPPDATA%\Android\Sdk\emulator\emulator -avd tv_36
