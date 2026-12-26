@@ -1,6 +1,7 @@
 body{
-    background-color: rgb(212, 250, 255);
+    background-color: #7d18e7;
     font-family: Arial, Helvetica, sans-serif;
+    color: white;
 }
 
 .button{
@@ -32,7 +33,7 @@ img{
 }
 
 label.button:has(.radio:checked) {
-    background-color: hsl(205, 80%, 35%);
+    background-color: #9746ec;
 }
 
 .radio_buttons{
@@ -46,4 +47,8 @@ label.button:has(.radio:checked) {
 .radio_buttons .button {
     margin: 0;
     border-radius: 0;
+}
+
+a {
+    color: white;
 }
